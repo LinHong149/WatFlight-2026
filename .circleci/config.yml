@@ -1,0 +1,31 @@
+# CircleCI starter config for WatFlight-2026.
+#
+# The repository had no source code when this was generated, so there is no
+# language, package manager, build, test or lint step to run yet. The job below
+# is a placeholder that passes, so the pipeline is green from the first commit.
+#
+# When code lands, replace the placeholder with one job per project:
+#   - keep the cimg/base:stable image
+#   - add the matching setup function (e.g. github.com/circleci-functions/setup-node)
+#     under a top-level `functions:` block, pinned to the version
+#     `circleci function list` reports
+#   - run the project's own build, test and lint commands
+#   - put tests behind `circleci testsuite run "<suite>"` with .circleci/test-suites.yml
+version: 2.1
+
+jobs:
+  placeholder:
+    docker:
+      - image: cimg/base:stable
+    steps:
+      - checkout
+      - run:
+          name: Placeholder (no project detected yet)
+          command: |
+            echo "No project detected in this repository yet."
+            echo "Replace this job with real build, test and lint steps once code is added."
+
+workflows:
+  main:
+    jobs:
+      - placeholder
