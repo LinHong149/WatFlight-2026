@@ -1,6 +1,6 @@
 # WATFlight GV-01
 
-[![CircleCI](https://dl.circleci.com/status-badge/img/gh/LinHong149/WatFlight-2026/tree/main.svg?style=svg)](https://dl.circleci.com/status-badge/redirect/gh/LinHong149/WatFlight-2026/tree/main)
+[![CircleCI](https://dl.circleci.com/status-badge/img/circleci/V2nnfAVP1GuvqRttkom1Lo/EGU21HdnAKsbvze2LizBMo/tree/main.svg?style=svg)](https://dl.circleci.com/status-badge/redirect/circleci/V2nnfAVP1GuvqRttkom1Lo/EGU21HdnAKsbvze2LizBMo/tree/main)
 
 Software for GV-01, WATFlight's hydrogen fuel cell electric UAV: the autonomy
 stack, SITL simulation and ground software, plus autopilot parameter files.
