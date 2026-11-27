@@ -1,31 +1,37 @@
-# CircleCI starter config for WatFlight-2026.
+# CircleCI config for WATFlight GV-01.
 #
-# The repository had no source code when this was generated, so there is no
-# language, package manager, build, test or lint step to run yet. The job below
-# is a placeholder that passes, so the pipeline is green from the first commit.
-#
-# When code lands, replace the placeholder with one job per project:
-#   - keep the cimg/base:stable image
-#   - add the matching setup function (e.g. github.com/circleci-functions/setup-node)
-#     under a top-level `functions:` block, pinned to the version
-#     `circleci function list` reports
-#   - run the project's own build, test and lint commands
-#   - put tests behind `circleci testsuite run "<suite>"` with .circleci/test-suites.yml
+# Monorepo layout: one Python project at the root (pyproject.toml, uv.lock)
+# holding the autonomy, sim and ground packages under src/gv01, with autopilot
+# parameter files in params/. One job lints with ruff and runs pytest through
+# CircleCI Smarter Testing (see .circleci/test-suites.yml).
 version: 2.1
 
+functions:
+  setup-python: github.com/circleci-functions/setup-python@v0.5.0
+
 jobs:
-  placeholder:
+  python:
     docker:
       - image: cimg/base:stable
     steps:
       - checkout
+      - setup-python:
+          with:
+            python-version-file: .python-version
+      # Detects uv from uv.lock, runs `uv sync` and caches .venv and ~/.cache/uv
+      # keyed on the lockfile checksum.
+      - setup-python/install-packages
       - run:
-          name: Placeholder (no project detected yet)
-          command: |
-            echo "No project detected in this repository yet."
-            echo "Replace this job with real build, test and lint steps once code is added."
+          name: Lint (ruff check)
+          command: uv run ruff check .
+      - run:
+          name: Format check (ruff format)
+          command: uv run ruff format --check .
+      - run:
+          name: Test (pytest via Smarter Testing)
+          command: circleci testsuite run "pytest"
 
 workflows:
   main:
     jobs:
-      - placeholder
+      - python
